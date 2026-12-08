@@ -9,4 +9,14 @@ const development = {
     dialect: process.env.DB_DIALECT    // Perbaikan dari process.env_DB_DIALECT
 };
 
+const production = {
+    use_env_variable: "POSTGRESQL_URL",
+    dialect:"postgres",
+    dialectOptions: {
+        ssl: {
+            require: true,
+        }
+    }
+}
+
 module.exports = { development };
